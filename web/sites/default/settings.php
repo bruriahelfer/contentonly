@@ -286,7 +286,7 @@ $databases = [];
  *   $settings['hash_salt'] = file_get_contents('/home/example/salt.txt');
  * @endcode
  */
-$settings['hash_salt'] = 'OwD9Vvdbtkz6UCN2Oes5r4KbhxtxLRfK1EOeBps83lzP-_JnWpwxSmTok_AV3RnoH6tTTKBv0Q';
+$settings['hash_salt'] = '6nor3yHHV4Id18iwwvggoNCp9Tnv9PLjU3lb-_NL3X6sl30wVcuv2L_3BrirbyfJrlUhTue25Q';
 
 /**
  * Deployment identifier.
@@ -904,4 +904,4 @@ $databases['default']['default'] = array (
   'namespace' => 'Drupal\\mysql\\Driver\\Database\\mysql',
   'autoload' => 'core/modules/mysql/src/Driver/Database/mysql/',
 );
-$settings['config_sync_directory'] = 'sites/default/files/config_P0xYZfkWBxee5CB7gSuGl8OyyFUksxXyWt3WA3yiAwPONE2Jh2vMJPCVEUqvfHP8yWSPLp2NEw/sync';
+$settings['config_sync_directory'] = 'sites/default/files/config_zlmCMKFU9Uogt_o7oYRktMj__sdY_olZhUkv305kPr8480g0V2-FQt47dJEPQXtaUhpLTK4rlA/sync';
