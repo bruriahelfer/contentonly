@@ -1,0 +1,6 @@
+{
+  "name": "drupal/block_access",
+  "description": "Adds a set of global permissions for creating, updating and deleting blocks.",
+  "type": "drupal-module",
+  "license": "GPL-2.0+"
+}

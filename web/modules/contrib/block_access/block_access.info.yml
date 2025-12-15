@@ -1,0 +1,11 @@
+name: Block Access
+description: Adds a set of global permissions for creating, updating and deleting blocks.
+type: module
+core_version_requirement: ^10.1 || ^11
+dependencies:
+  - drupal:block_content
+
+# Information added by Drupal.org packaging script on 2025-03-27
+version: '8.x-1.2'
+project: 'block_access'
+datestamp: 1743080829

@@ -1,0 +1,77 @@
+.paragraph--type--all-articles{
+    .view-content{
+        @include width-narrow;
+    }
+    .views-row{
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 120px;
+        @include res(s-m-l){
+            flex-direction: column;
+        }
+        .views-field-field-loby-image{
+            width: 49%;
+            @include res(s-m-l){
+                width: 100%;
+            }
+            img{
+                border-radius: 5px;
+            }
+        }
+        .views-field-title{
+            width: 41%;
+            @include res(s-m-l){
+                width: 100%;
+            }
+            .title{
+                font-size: 1.9em;
+                font-weight: 800;
+                margin-bottom: 10px;
+                @include res(xl){
+                    font-size: 1.2em;
+                }
+                @include res(s-m-l){
+                    padding-top: 10px;
+                }
+                @include res(s-m){
+                    padding-top: 10px;
+                    font-size: 1.5em;
+                }
+            }
+            .teaser{
+                font-size: 1.25em;
+                margin-bottom: 10px;
+                @include res(xl){
+                    font-size: 0.9em;
+                }
+                @include res(s-m-l){
+                    font-size: 1em;
+                }
+            }
+            .link{
+                font-size: 1.25em;
+                a{
+                    padding-#{$end}: 30px;
+                    background: url(/themes/contentonly/images/read-more-#{$end}.png) no-repeat #{$end} center;
+                    transition: padding 0.5s;
+                    @include res(xl){
+                        font-size: 0.9em;
+                    }
+                    @include res(s-m-l){
+                        font-size: 1em;
+                    }
+                    &:hover{
+                        padding-#{$end}: 40px;
+                    }
+                }
+            }
+        }
+        &:nth-child(2n+1){
+            flex-direction: row-reverse;
+            @include res(s-m-l){
+                flex-direction: column;
+            }
+        }
+    }
+}

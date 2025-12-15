@@ -1,0 +1,84 @@
+.page-node-type-page{
+    .node__content{
+        > img{
+            width: 100%;
+        }
+    }
+    .paragraphs{
+        margin-top: 60px;
+    }
+    video{
+        width: 100%;
+        max-height: 100vh;
+        object-fit: cover;
+        margin-bottom: -5px;
+        @include res(s-m){
+            max-height: 50vh;
+        }
+    }
+    .image-with-content{
+        position: relative;
+        .on-image{
+            position: absolute;
+            top: 0;
+            color: #fff;
+            width: 100%;
+            @include res(s-m){
+                height: 100%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+            }
+            .width-wrapper{
+                padding-top: 70px;
+                padding-left: 74px;
+                padding-right: 74px;
+                @include res(l){
+                    padding-top: 30px;
+                    padding-left: 30px;
+                    padding-right: 30px;
+                }
+                @include res(s-m){
+                    padding: 20px;
+                }
+                .field--name-field-teaser{
+                    max-width: 480px;
+                    margin-bottom: 47px;
+                    @include res(l){
+                        margin-bottom: 20px;
+                        font-size: 0.85em;
+                    }
+                    @include res(s-m){
+                        display: none;
+                    }
+                }
+                .field--name-field-link{
+                    @include res(s-m){
+                        margin-top: 30px;
+                    }
+                    a{
+                        @include button($yellow,#000,"/themes/contentonly/images/arrow-black-#{$end}.svg");
+                    }
+                }
+            }
+        }
+    }
+    .title-after-image{
+        @include width-narrow;
+        margin-top: 45px;
+        text-align: center;
+        .field--name-field-teaser{
+            font-size: 1.25em;
+            max-width: 950px;
+            margin: 0 auto;
+            font-weight: 700;
+        }
+        .field--name-field-link{
+            margin-top: 20px;
+            a{
+                @include button($yellow,#000,"/themes/contentonly/images/arrow-black-#{$end}.svg");
+            }
+        }
+    }
+}

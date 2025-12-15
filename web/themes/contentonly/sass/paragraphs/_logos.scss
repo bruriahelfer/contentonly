@@ -1,0 +1,44 @@
+.paragraph--type--logos{
+    @include width-narrow;
+    padding-top: 34px;
+    padding-bottom: 34px;
+    @include res(s-m){
+        padding-bottom: 0;
+    }
+    .field--name-field-title{
+        font-size: 2.5em;
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 20px;
+        @include res(s-m){
+            font-size: 1.5em;
+        }
+        &:after{
+            content:"";
+            @include point;
+        }
+    }
+    .field--name-field-logos{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        @include res(s-m){
+            flex-wrap: wrap;
+        }
+        > .field__item{
+            text-align: center;
+            width: 20%;
+            padding: 0 2%;
+            box-sizing: border-box;
+            @include res(s-m){
+                width: 50%;
+                margin-bottom: 30px;
+                padding: 0 20px;
+            }
+            img{
+                filter: grayscale(1);
+                opacity: 0.5;
+            }
+        }
+    }
+}

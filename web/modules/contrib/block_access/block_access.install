@@ -1,0 +1,77 @@
+<?php
+
+/**
+ * @file
+ * Update hooks for the Block Access module.
+ */
+
+use Drupal\block_content\Entity\BlockContentType;
+use Drupal\user\Entity\Role;
+
+/**
+ * Convert permissions to the new core permissions.
+ */
+function block_access_update_8001(): string {
+  $roles = Role::loadMultiple();
+  $usesAnyPermission = FALSE;
+  $updatedRoles = [];
+
+  foreach (BlockContentType::loadMultiple() as $type) {
+    $permissionsToMigrate = [
+      "create {$type->id()} block_content" => "create {$type->id()} block content",
+      "update any {$type->id()} block_content" => "edit any {$type->id()} block content",
+      "delete any {$type->id()} block_content" => "delete any {$type->id()} block content",
+    ];
+
+    foreach ($roles as $role) {
+      $changed = FALSE;
+
+      foreach ($permissionsToMigrate as $oldPermission => $newPermission) {
+        if ($role->hasPermission($oldPermission)) {
+          $role->revokePermission($oldPermission);
+          $role->grantPermission($newPermission);
+          $changed = TRUE;
+        }
+      }
+
+      if ($role->hasPermission("update own {$type->id()} block_content")) {
+        if ($role->hasPermission("edit any {$type->id()} block content")) {
+          $role->revokePermission("update own {$type->id()} block_content");
+          $changed = TRUE;
+        }
+        else {
+          $usesAnyPermission = TRUE;
+        }
+      }
+
+      if ($role->hasPermission("delete own {$type->id()} block_content")) {
+        if ($role->hasPermission("delete any {$type->id()} block content")) {
+          $role->revokePermission("delete own {$type->id()} block_content");
+          $changed = TRUE;
+        }
+        else {
+          $usesAnyPermission = TRUE;
+        }
+      }
+
+      if ($changed) {
+        $role->save();
+        $updatedRoles[$role->id()] = TRUE;
+      }
+    }
+  }
+
+  $message = \Drupal::translation()->formatPlural(
+    count($updatedRoles),
+    "1 role has been updated to use the new core permissions.",
+    "@count roles have been updated to use the new core permissions."
+  );
+
+  if (!$usesAnyPermission) {
+    // A module can't uninstall itself, but we can ask the user to do it.
+    // @see https://www.drupal.org/project/drupal/issues/3063734
+    $message .= ' ' . t("You're not using any of the permissions provided by the Block Access module. You can safely uninstall the module.");
+  }
+
+  return $message;
+}

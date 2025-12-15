@@ -1,0 +1,146 @@
+.paragraph--type--form{
+    background: url(/themes/contentonly/images/form-bg.png) no-repeat center center;
+    background-size: cover;
+    padding: 85px 0;
+    .wrapper{
+        @include width;
+        width: 1280px;
+        display: -webkit-box;
+        display: flex;
+        @include res(s-m-l){
+            display: block;
+        }
+        .right{
+            width: 50%;
+            overflow: hidden;
+            > div, img{
+                height: 100%;
+                object-fit: cover;
+            }
+            @include res(s-m-l){
+                width: 100%;
+                img{
+                    width: 100%;
+                }
+            }
+            img{
+                transform: scale(1);
+                transition: 0.5s;
+                &:hover{
+                    transform: scale(1.05);
+                }
+            }
+        }
+        .left{
+            width: 50%;
+            background-color: #fff;
+            padding: 24px 0 0;
+            box-sizing: border-box;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            @include res(s-m-l){
+                width: 100%;
+                padding: 50px 10px;
+            }
+            &:after{
+                width: calc(100% - 96px);
+                transition: width 0.5s;
+                content: "";
+                background-color: $yellow;
+                height: 7px;
+                margin: auto auto 0;
+            }
+            &:hover{
+                &:after{
+                    width: 100%;
+                }
+            }
+            .pg-title{
+                color: #000000;
+                font-size: 2.5em;
+                font-weight: 600;
+                margin-bottom: 30px;
+                padding: 0 55px;
+                @include res(s-m-l){
+                    text-align: center;
+                }
+                @include res(s-m){
+                    font-size: 1.5em;
+                }
+            }
+            form{
+                padding: 0 55px;
+                @include res(s-m){
+                    padding: 0 15px;
+                }
+                .js-form-item{
+                    position: relative;
+                    margin: 0 0 30px;
+                    label{
+                        position: absolute;
+                        color: #636363;
+                        font-size: 1.15em;
+                        top: 12px;
+                        #{$start}: 15px;
+                        -webkit-transition: all 0.5s;
+                        transition: all 0.5s;
+                    }
+                    &.focus{
+                        label{
+                            font-size: 0.8em;
+                            top: -17px;
+                            #{$start}: 0;
+                        }
+                    }
+                    input, textarea{
+                        outline: none;
+                        border-radius: 5px;
+                        border: 1px solid #444444;
+                        font-size: 1.15em;
+                        padding: 0 15px;
+                        width: 100%;
+                    }
+                    input{
+                        height: 50px;
+                    }
+                    textarea{
+                        resize: none;
+                        height: 124px;
+                        padding-top: 12px
+                    }
+                }
+                .form-actions{
+                    text-align: center;
+                    input{
+                        @include button($yellow, #000,"/themes/contentonly/images/arrow-black-#{$end}.svg");
+                        width: 333px;
+                        background-position: $end 130px center;
+                        @include res(s-m-l){
+                            width: auto;
+                            background-position: $end 22px center;
+                        }
+                        &:hover{
+                            -webkit-animation: button-arrow-form 0.9s infinite linear;animation: button-arrow-form 0.9s infinite linear;
+                            @include res(s-m-l){
+                                -webkit-animation: button-arrow 0.9s infinite linear;animation: button-arrow 0.9s infinite linear;
+                            }
+                            @-webkit-keyframes button-arrow-form {
+                              0% {background-position: $end 130px center}
+                                50% {background-position: $end 124px center}
+                                100% {background-position: $end 130px center}
+                              }
+                            @keyframes button-arrow-form {
+                              0% {background-position: $end 130px center}
+                              50% {background-position: $end 124px center}
+                              100% {background-position: $end 130px center}
+                            }
+                        
+                            ;
+                          }
+                    }
+                }
+            }
+        }
+    }
+}
