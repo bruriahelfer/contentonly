@@ -3,7 +3,7 @@
 /*
  * This file is part of Psy Shell.
  *
- * (c) 2012-2025 Justin Hileman
+ * (c) 2012-2026 Justin Hileman
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -30,6 +30,7 @@ class ProcessForker extends AbstractListener
     private $up;
     private bool $sigintHandlerInstalled = false;
     private bool $restoreStty = false;
+    private ?string $originalStty = null;
 
     public const PCNTL_FUNCTIONS = [
         'pcntl_fork',
@@ -225,6 +226,11 @@ class ProcessForker extends AbstractListener
 
         // Save this; we'll need to close it in `afterRun`
         $this->up = $up;
+
+        // Save original stty state so we can restore on exit
+        if (@\posix_isatty(\STDIN)) {
+            $this->originalStty = @\shell_exec('stty -g 2>/dev/null');
+        }
     }
 
     /**
@@ -305,6 +311,15 @@ class ProcessForker extends AbstractListener
             // Suppress errors in case the pipe is broken (e.g., if parent was interrupted)
             @\fwrite($this->up, $data);
             @\fclose($this->up);
+
+            // Restore original terminal state before exiting.
+            //
+            // We set `stty isig` during execution, so Ctrl-C can interrupt, and
+            // `stty -isig` after, so readline can handle it at the prompt.
+            // Let's put things back the way we found them.
+            if ($this->originalStty !== null) {
+                @\shell_exec('stty '.\escapeshellarg(\trim($this->originalStty)).' 2>/dev/null');
+            }
 
             \posix_kill(\posix_getpid(), \SIGKILL);
         }
